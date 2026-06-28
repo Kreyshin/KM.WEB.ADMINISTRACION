@@ -1,0 +1,25 @@
+/* hidden by default */
+#FrmGrabarUsuario {
+  visibility: hidden;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+transition: visibility 600ms ease-in-out, opacity 600ms ease-in-out, max-height 600ms ease-in-out;
+}
+
+/* when visible */
+#FrmGrabarUsuario.d-flex {
+  visibility: visible;
+  opacity: 1;
+  max-height: 800px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+.status-filter {
+  width: 200px;
+  min-width: 200px;
+}

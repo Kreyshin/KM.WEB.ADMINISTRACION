@@ -1,0 +1,131 @@
+<form [formGroup]="form" (ngSubmit)="onGuardar()">
+
+  <!-- Toolbar sticky -->
+  <div class="sticky-top form-toolbar-sticky">
+    <div class="card card-flush shadow-sm">
+      <div class="card-body py-4 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-sm btn-icon btn-light" (click)="onCancelar()" title="Volver al listado">
+            <i class="ki-duotone ki-arrow-left fs-2">
+              <span class="path1"></span>
+              <span class="path2"></span>
+            </i>
+          </button>
+          <div>
+            <h3 class="fw-bold text-gray-900 mb-0">
+              {{ esEdicion ? 'Editar Categoría' : 'Nueva Categoría' }}
+            </h3>
+            <span class="text-muted fs-7">
+              {{ esEdicion ? 'Modifica los datos de la categoría' : 'Completa los campos para registrar una nueva categoría' }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex gap-3">
+          <button type="button" class="btn btn-light" [disabled]="isLoading()" (click)="onCancelar()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Guardando...
+            } @else {
+              <i class="ki-duotone ki-check fs-2 me-1">
+                <span class="path1"></span>
+                <span class="path2"></span>
+              </i>
+              {{ esEdicion ? 'Guardar Cambios' : 'Guardar' }}
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cuerpo del formulario -->
+  <div class="row g-7 mt-1">
+
+    <!-- Columna principal -->
+    <div class="col-lg-8">
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Información General</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0 d-flex flex-column gap-6">
+
+          <!-- Nombre -->
+          <div class="fv-row">
+            <label class="required form-label">Nombre</label>
+            <input
+              type="text"
+              class="form-control"
+              [class.is-invalid]="f['nombre'].invalid && f['nombre'].touched"
+              formControlName="nombre"
+              placeholder="Ej. Polos, Pantalones, Casacas..."
+            />
+            @if (f['nombre'].invalid && f['nombre'].touched) {
+              <div class="invalid-feedback">
+                @if (f['nombre'].errors?.['required']) { El nombre es obligatorio. }
+                @if (f['nombre'].errors?.['maxlength']) { Máximo 100 caracteres. }
+              </div>
+            }
+          </div>
+
+          <!-- Descripción -->
+          <div class="fv-row">
+            <label class="form-label">Descripción</label>
+            <textarea
+              class="form-control"
+              [class.is-invalid]="f['descripcion'].invalid && f['descripcion'].touched"
+              formControlName="descripcion"
+              rows="4"
+              placeholder="Describe brevemente esta categoría..."
+            ></textarea>
+            @if (f['descripcion'].invalid && f['descripcion'].touched) {
+              <div class="invalid-feedback">
+                @if (f['descripcion'].errors?.['maxlength']) { Máximo 500 caracteres. }
+              </div>
+            }
+            <div class="text-muted fs-7 mt-1">
+              {{ f['descripcion'].value?.length ?? 0 }}/500
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna lateral -->
+    <div class="col-lg-4">
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Estado</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0">
+          <div class="fv-row">
+            <label class="required form-label">Estado de la categoría</label>
+            <select class="form-select" formControlName="estado" title="Estado de la categoría">
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+            <div class="text-muted fs-7 mt-2">
+              @if (f['estado'].value === 'Activo') {
+                <span class="badge badge-light-success">
+                  Visible en el sistema
+                </span>
+              } @else {
+                <span class="badge badge-light-danger">
+                  No visible en el sistema
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</form>

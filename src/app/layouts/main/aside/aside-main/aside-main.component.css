@@ -1,0 +1,129 @@
+.aside-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100vh;
+  background-color: var(--purple-menus);
+  color: var(--aside-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: width 0.3s ease;
+  overflow-y: hidden;
+  transition: all 0.3s ease;
+  border-right: 1px solid var(--aside-border);
+  z-index: 97;
+}
+
+.aside-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  padding-top: 32.5px !important;
+  padding-bottom: 32.5px !important;
+}
+
+.aside-header img {
+  vertical-align: middle;
+  height: 35px !important;
+}
+
+.aside-menu-modulo-container {
+  display: flex !important;
+  flex: 1  !important;
+  align-items: center !important;
+  flex-direction: column !important;
+  width: 100% !important;
+   overflow-y: auto;
+}
+
+.aside-menu-modulo {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+
+.menu-nav-modulo {
+  display: flex;
+  width: 100%;
+  flex-direction: column !important;
+  flex-wrap: wrap;
+  padding-left: 0;
+  padding-bottom: 0;
+  list-style: none;
+}
+
+.menu-item-modulo {
+  margin-bottom: 6.5px !important;
+}
+
+.menu-item-modulo a {
+  border: 0;
+  box-shadow: none !important;
+  display: block;
+  padding: 6.5px !important;
+  transition: color 0.15s ease-in-out;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 6.175px;
+}
+
+.menu-item-modulo a:hover {
+  background-color: var(--km-menu-modulo-item-active);
+}
+
+.menu-item-modulo a.active {
+  background-color: var(--km-menu-modulo-item-active);
+}
+
+.menu-item-modulo a img {
+  max-width: 35px !important;
+}
+
+.aside-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex: none;
+  align-items: center !important;
+  flex-direction: column !important;
+    justify-content: center;
+     padding-bottom: 32px;
+}
+
+.aside-footer .user-btn-profile {
+  cursor: pointer;
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 6.175px;
+}
+
+.aside-footer .user-container-profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.aside-footer .user-btn-profile img {
+  width: 40px;
+  height: 40px;
+}
+
+.kt-tooltip {
+  z-index: 98 !important;
+}
+
+.menu-item-modulo.active > a {
+  background-color: var(--km-menu-modulo-item-active);
+}
+
+.menu-item-modulo.active > a i {
+  color: #b47bff;
+}
+
+.menu-item-modulo > a:hover i {
+  color: #b47bff;
+}

@@ -1,0 +1,156 @@
+.aside-secondary {
+  position: fixed;
+  top: 0;
+  left: 100px;
+  width: 0;
+  height: 100vh;
+  background-color: var(--aside-bg);
+  color: var(--aside-color);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 96;
+}
+
+.aside-secondary.open {
+  width: 325px;
+}
+
+.aside-secondary-inner {
+  padding: 24px 0;
+  min-width: 325px;
+}
+
+/* Etiqueta de sección */
+.aside-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--aside-color);
+  opacity: 0.5;
+  padding: 16px 24px 8px;
+}
+
+/* Lista principal */
+.aside-menu-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aside-menu-item {
+  margin: 2px 12px;
+}
+
+/* Link principal */
+.aside-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--aside-color);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+.aside-menu-link:hover {
+  background-color: var(--aside-hover);
+  color: var(--aside-active);
+}
+
+.aside-menu-link.active {
+  background-color: var(--km-menu-modulo-item-active);
+  color: var(--aside-active);
+}
+
+.aside-menu-link.active .aside-menu-icon i {
+  color: #4fc3f7; /* acento azul/teal como en la imagen */
+}
+
+/* Ícono */
+.aside-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+  color: var(--aside-color);
+}
+
+/* Texto */
+.aside-menu-text {
+  flex: 1;
+}
+
+/* Flecha colapsable */
+.aside-menu-arrow {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+  color: var(--aside-color);
+  opacity: 0.5;
+}
+
+.aside-menu-item.open > .aside-menu-link .aside-menu-arrow {
+  transform: rotate(180deg);
+}
+
+/* Submenú */
+.aside-submenu {
+  list-style: none;
+  padding: 4px 0 4px 20px;
+  margin: 0;
+}
+
+.aside-submenu-item {
+  margin: 1px 0;
+}
+
+.aside-submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  color: var(--aside-color);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aside-submenu-link:hover {
+  color: var(--aside-active);
+}
+
+.aside-submenu-link.active {
+  color: var(--aside-active);
+}
+
+/* Bullet punto */
+.aside-submenu-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.aside-submenu-link.active .aside-submenu-bullet,
+.aside-submenu-link:hover .aside-submenu-bullet {
+  opacity: 1;
+  background-color: currentColor;
+}
+
+/* Empty state */
+.aside-empty {
+  padding: 24px;
+  font-size: 13px;
+  color: var(--aside-color);
+  opacity: 0.4;
+}

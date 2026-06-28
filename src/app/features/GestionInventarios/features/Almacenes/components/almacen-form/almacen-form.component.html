@@ -1,0 +1,265 @@
+<form [formGroup]="form" (ngSubmit)="onGuardar()">
+
+  <!-- Toolbar sticky -->
+  <div class="sticky-top form-toolbar-sticky">
+    <div class="card card-flush shadow-sm">
+      <div class="card-body py-4 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-sm btn-icon btn-light" (click)="onCancelar()" title="Volver al listado">
+            <i class="ki-duotone ki-arrow-left fs-2">
+              <span class="path1"></span>
+              <span class="path2"></span>
+            </i>
+          </button>
+          <div>
+            <h3 class="fw-bold text-gray-900 mb-0">
+              {{ esEdicion ? 'Editar Almacén' : 'Nuevo Almacén' }}
+            </h3>
+            <span class="text-muted fs-7">
+              {{ esEdicion ? 'Modifica los datos del almacén' : 'Completa los campos para registrar un nuevo almacén' }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex gap-3">
+          <button type="button" class="btn btn-light" [disabled]="isLoading()" (click)="onCancelar()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Guardando...
+            } @else {
+              <i class="ki-duotone ki-check fs-2 me-1">
+                <span class="path1"></span>
+                <span class="path2"></span>
+              </i>
+              {{ esEdicion ? 'Guardar Cambios' : 'Guardar' }}
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cuerpo -->
+  <div class="row g-7 mt-1">
+
+    <!-- Columna principal -->
+    <div class="col-lg-8 d-flex flex-column gap-7">
+
+      <!-- Información principal -->
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Información del Almacén</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0 d-flex flex-column gap-6">
+
+          <!-- Código y Nombre en fila -->
+          <div class="row g-5">
+            <div class="col-md-4 fv-row">
+              <label class="required form-label">Código</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['codigo'].invalid && f['codigo'].touched"
+                formControlName="codigo"
+                placeholder="Ej. ALM-001"
+              />
+              @if (f['codigo'].invalid && f['codigo'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['codigo'].errors?.['required']) { El código es obligatorio. }
+                  @if (f['codigo'].errors?.['maxlength']) { Máximo 20 caracteres. }
+                </div>
+              }
+            </div>
+            <div class="col-md-8 fv-row">
+              <label class="required form-label">Nombre</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['nombre'].invalid && f['nombre'].touched"
+                formControlName="nombre"
+                placeholder="Ej. Almacén Central Lima"
+              />
+              @if (f['nombre'].invalid && f['nombre'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['nombre'].errors?.['required']) { El nombre es obligatorio. }
+                  @if (f['nombre'].errors?.['maxlength']) { Máximo 200 caracteres. }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Dirección -->
+          <div class="fv-row">
+            <label class="form-label">Dirección</label>
+            <input
+              type="text"
+              class="form-control"
+              [class.is-invalid]="f['direccion'].invalid && f['direccion'].touched"
+              formControlName="direccion"
+              placeholder="Av. Industrial 1250, Distrito, Ciudad"
+            />
+            @if (f['direccion'].invalid && f['direccion'].touched) {
+              <div class="invalid-feedback">
+                @if (f['direccion'].errors?.['maxlength']) { Máximo 200 caracteres. }
+              </div>
+            }
+          </div>
+
+          <!-- Ubigeo y Teléfono en fila -->
+          <div class="row g-5">
+            <div class="col-md-6 fv-row">
+              <label class="form-label">Ubigeo</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['ubigeo'].invalid && f['ubigeo'].touched"
+                formControlName="ubigeo"
+                placeholder="Ej. 150101"
+              />
+              @if (f['ubigeo'].invalid && f['ubigeo'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['ubigeo'].errors?.['maxlength']) { Máximo 50 caracteres. }
+                </div>
+              }
+              <div class="text-muted fs-8 mt-1">Código de ubigeo (departamento/provincia/distrito)</div>
+            </div>
+            <div class="col-md-6 fv-row">
+              <label class="form-label">Teléfono</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['telefono'].invalid && f['telefono'].touched"
+                formControlName="telefono"
+                placeholder="Ej. 01-234-5678"
+              />
+              @if (f['telefono'].invalid && f['telefono'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['telefono'].errors?.['maxlength']) { Máximo 20 caracteres. }
+                </div>
+              }
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Ubicación GPS -->
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Ubicación GPS</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0">
+          <div class="row g-5">
+            <div class="col-md-6 fv-row">
+              <label class="form-label">Latitud</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['latitud'].invalid && f['latitud'].touched"
+                formControlName="latitud"
+                placeholder="Ej. -12.0464"
+              />
+              @if (f['latitud'].invalid && f['latitud'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['latitud'].errors?.['maxlength']) { Máximo 200 caracteres. }
+                </div>
+              }
+            </div>
+            <div class="col-md-6 fv-row">
+              <label class="form-label">Longitud</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['longitud'].invalid && f['longitud'].touched"
+                formControlName="longitud"
+                placeholder="Ej. -77.0428"
+              />
+              @if (f['longitud'].invalid && f['longitud'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['longitud'].errors?.['maxlength']) { Máximo 100 caracteres. }
+                </div>
+              }
+            </div>
+          </div>
+          <div class="text-muted fs-7 mt-4">
+            <i class="ki-duotone ki-information-5 fs-6 me-1">
+              <span class="path1"></span>
+              <span class="path2"></span>
+              <span class="path3"></span>
+            </i>
+            Las coordenadas GPS permiten ubicar el almacén en el mapa de distribución.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Columna lateral -->
+    <div class="col-lg-4 d-flex flex-column gap-7">
+
+      <!-- Clasificación -->
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Clasificación</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0 d-flex flex-column gap-5">
+
+          <div class="fv-row">
+            <label class="form-label">Tipo de Almacén</label>
+            <select class="form-select" formControlName="idTipoAlmacen" title="Tipo de almacén">
+              <option [ngValue]="null">— Seleccionar tipo —</option>
+              @for (tipo of tiposAlmacen; track tipo.id) {
+                <option [ngValue]="tipo.id">{{ tipo.nombre }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="fv-row">
+            <label class="form-label">Sucursal</label>
+            <select class="form-select" formControlName="idSucursal" title="Sucursal">
+              <option [ngValue]="null">— Sin sucursal —</option>
+              @for (suc of sucursales; track suc.id) {
+                <option [ngValue]="suc.id">{{ suc.nombre }}</option>
+              }
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Estado -->
+      <div class="card card-flush">
+        <div class="card-header">
+          <div class="card-title">
+            <h3 class="fw-bold">Estado</h3>
+          </div>
+        </div>
+        <div class="card-body pt-0">
+          <div class="fv-row">
+            <label class="required form-label">Estado del almacén</label>
+            <select class="form-select" formControlName="idEstado" title="Estado del almacén">
+              <option [ngValue]="1">Activo</option>
+              <option [ngValue]="2">Inactivo</option>
+            </select>
+            <div class="text-muted fs-7 mt-2">
+              @if (f['idEstado'].value === 1) {
+                <span class="badge badge-light-success">Operativo y disponible</span>
+              } @else {
+                <span class="badge badge-light-danger">Fuera de operación</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</form>

@@ -1,0 +1,28 @@
+<svg width="200" height="200" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo -->
+  <rect width="680" height="680" fill="#0a0a0a" rx="0"/>
+
+  <!-- Círculo exterior -->
+  <circle cx="340" cy="340" r="220" fill="none" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Círculo interior delgado -->
+  <circle cx="340" cy="340" r="185" fill="none" stroke="#ffffff" stroke-width="0.75" opacity="0.35"/>
+
+  <!-- Barra vertical K -->
+  <rect x="268" y="220" width="22" height="240" fill="#ffffff" rx="2"/>
+
+  <!-- Brazo superior K -->
+  <polygon points="290,340 312,340 412,220 388,220" fill="#ffffff"/>
+
+  <!-- Brazo inferior K -->
+  <polygon points="290,340 312,340 412,460 388,460" fill="#ffffff"/>
+
+  <!-- Corte centro K -->
+  <polygon points="305,330 305,350 340,350 340,330" fill="#0a0a0a"/>
+
+  <!-- Puntos cardinales -->
+  <circle cx="340" cy="175" r="6" fill="#ffffff"/>
+  <circle cx="340" cy="505" r="6" fill="#ffffff"/>
+  <circle cx="120" cy="340" r="6" fill="#ffffff"/>
+  <circle cx="560" cy="340" r="6" fill="#ffffff"/>
+</svg>

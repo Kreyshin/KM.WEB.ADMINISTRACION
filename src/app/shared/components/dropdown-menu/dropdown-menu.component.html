@@ -1,0 +1,31 @@
+<div class="km-dropdown-container" *ngIf="visible">
+  <div class="km-dropdown-header">
+    <img [src]="avatarUrl" alt="avatar" class="km-avatar" />
+    <div class="km-user-info">
+      <div class="km-username">{{ userName }}</div>
+      <div class="km-role">{{ userRole }}</div>
+      <div class="km-email">{{ userEmail }}</div>
+    </div>
+  </div>
+
+  <div class="km-dropdown-body">
+
+    <!-- Toggle dark/light -->
+    <div class="km-dropdown-item km-theme-toggle" (click)="toggleTheme()">
+  <i [class]="isDark ? 'ki-filled ki-moon' : 'ki-filled ki-sun'"></i>
+  <span>{{ isDark ? 'Modo Oscuro' : 'Modo Claro' }}</span>
+  <div class="km-toggle-switch" [class.active]="isDark"></div>
+</div>
+
+    <div class="km-dropdown-separator"></div>
+
+    <div
+      class="km-dropdown-item"
+      *ngFor="let item of items"
+      (click)="onItemClick(item.action)">
+      <i *ngIf="item.icon" [class]="item.icon"></i>
+      <span>{{ item.label }}</span>
+    </div>
+
+  </div>
+</div>

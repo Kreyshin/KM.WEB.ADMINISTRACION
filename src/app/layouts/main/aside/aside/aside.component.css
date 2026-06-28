@@ -1,0 +1,49 @@
+/* ===== Sidebar general ===== */
+.aside {
+  background-color: #181621;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: width 0.3s ease;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 98;
+  box-shadow: none;
+}
+
+.fake-body[data-kt-aside-minimize="off"] .aside {
+  width: 100px;
+}
+
+.fake-body[data-kt-aside-minimize="on"] .aside {
+  width: 425px;
+}
+
+
+/* .aside-footer {
+  display: flex;
+  flex: none;
+  align-items: center !important;
+  flex-direction: column !important;
+}
+
+.aside-footer .user-btn-profile {
+  cursor: pointer;
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 6.175px;
+}
+
+.aside-footer .user-container-profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32.5px;
+}
+
+.aside-footer .user-btn-profile img {
+  width: 40px;
+  height: 40px;
+} */

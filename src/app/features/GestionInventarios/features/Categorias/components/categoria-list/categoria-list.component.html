@@ -1,0 +1,45 @@
+<div class="card card-flush">
+  <div class="card-header align-items-center py-5 gap-2 gap-md-5">
+    <div class="card-title">
+      <shared-input-field-search
+        placeHolder="Buscar Categoría"
+        [(value)]="filtroTabla"
+      />
+    </div>
+
+    <div class="card-toolbar flex-row-fluid justify-content-end gap-5">
+      <ng-select
+        [items]="statuses"
+        bindLabel="label"
+        bindValue="value"
+        [ngModel]="selectedStatus()"
+        (ngModelChange)="onStatusChange($event)"
+        placeholder="Estado"
+        [clearable]="true"
+        [searchable]="false"
+        style="width: 160px; min-width: 160px;"
+      >
+      </ng-select>
+
+      <button class="btn btn-primary" (click)="onNuevaCategoria()">
+        <i class="ki-duotone ki-plus fs-2">
+          <span class="path1"></span>
+          <span class="path2"></span>
+        </i>
+        Nueva Categoría
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body pt-0">
+    <ag-grid-angular
+      [theme]="'legacy'"
+      class="ag-theme-alpine ag-theme-metronic"
+      style="width: 100%; height: 560px;"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef"
+      [gridOptions]="gridOptions">
+    </ag-grid-angular>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!-- layout/main-layout/aside/aside-main/aside-main.component.html -->
+<div class="aside-main">
+
+  <!-- Logo -->
+  <div class="aside-header">
+    <a href="/Home/Index">
+      <img alt="Logo" src="/assets/media/brand-logos/karma-corp-logo.svg" class="h-35px" />
+    </a>
+  </div>
+
+  <!-- Skeleton mientras carga -->
+  <div class="aside-skeleton" *ngIf="loading">
+    <div class="skeleton-circle" *ngFor="let i of [1,2,3]"></div>
+  </div>
+
+  <!-- Lista de módulos -->
+  <div class="aside-menu-modulo-container pt-lg-0" [style.visibility]="loading ? 'hidden' : 'visible'">
+    <div class="aside-menu-modulo">
+      <ul class="menu-nav-modulo">
+  <li
+    *ngFor="let item of modulos"
+    class="menu-item-modulo"
+    [class.active]="moduloActivoId === item.modulo.id">
+
+    <a class="kt-btn kt-btn-icon kt-btn-ghost rounded-md size-9 border border-transparent
+              hover:bg-background hover:[&_i]:text-primary hover:border-border
+              [.active&]:bg-background [.active&]:[&_i]:text-primary [.active&]:border-border"
+       href="javascript:void(0)"
+       (click)="seleccionar(item.modulo.id)"
+       data-kt-tooltip=""
+       data-kt-tooltip-placement="right">
+
+      <!-- Ícono Metronic dinámico desde BD -->
+      <span class="kt-menu-icon">
+        <i [class]="(item.modulo.rutaIcono || 'ki-filled ki-element-11') + ' ki-filled text-2xl'"></i>
+      </span>
+
+      <!-- Tooltip -->
+      <span class="kt-tooltip" data-kt-tooltip-content="true">
+        {{ item.modulo.nombre }}
+      </span>
+
+    </a>
+  </li>
+</ul>
+
+    </div>
+  </div>
+
+  <div class="aside-footer">
+    <div class="user-container-profile">
+      <div class="user-btn-profile" (click)="onAvatarClick()">
+        <img src="/assets/media/avatars/kreyshin.png" alt="Usuario" />
+      </div>
+    </div>
+  </div>
+
+</div>

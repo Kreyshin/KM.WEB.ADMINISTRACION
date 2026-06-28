@@ -1,0 +1,13 @@
+@if (vista() === 'list') {
+  <unidad-medida-list
+    (onCreate)="irACrear()"
+    (onEdit)="irAEditar($event)">
+  </unidad-medida-list>
+}
+
+@if (vista() === 'form') {
+  <unidad-medida-form
+    [registro]="registroSeleccionado()"
+    (onBack)="irALista()">
+  </unidad-medida-form>
+}

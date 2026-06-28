@@ -1,0 +1,50 @@
+<div class="card card-flush">
+  <div class="card-header align-items-center py-5 gap-2 gap-md-5">
+    <div class="card-title">
+      <shared-input-field-search
+        placeHolder="Buscar tipo de almacén"
+        [(value)]="filtroTabla"
+      />
+    </div>
+    <div class="card-toolbar flex-row-fluid justify-content-end gap-5">
+      <ng-select
+        [items]="estados"
+        bindLabel="label"
+        bindValue="value"
+        [ngModel]="selectedEstado()"
+        (ngModelChange)="onFiltroEstadoChange($event)"
+        placeholder="Estado"
+        [clearable]="true"
+        [searchable]="false"
+        class="estado-filter"
+      >
+      </ng-select>
+      <button type="button" class="btn btn-primary" (click)="onCreate.emit()">
+        <i class="ki-duotone ki-plus fs-2">
+          <span class="path1"></span>
+          <span class="path2"></span>
+        </i>
+        Nuevo Tipo
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body pt-0">
+    @if (isLoading()) {
+      <div class="d-flex justify-content-center align-items-center py-10">
+        <span class="spinner-border text-primary me-3"></span>
+        <span class="text-muted">Cargando...</span>
+      </div>
+    } @else {
+      <ag-grid-angular
+        [theme]="'legacy'"
+        class="ag-theme-alpine ag-theme-metronic grid-container"
+        [rowData]="rowData()"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (cellClicked)="onCellClicked($event)">
+      </ag-grid-angular>
+    }
+  </div>
+</div>

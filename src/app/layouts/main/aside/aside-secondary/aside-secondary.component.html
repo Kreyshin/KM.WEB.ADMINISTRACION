@@ -1,0 +1,33 @@
+<div class="aside-secondary" [class.open]="visible">
+  <div class="aside-secondary-inner">
+    <p class="aside-empty" *ngIf="secciones.length === 0">
+      Sin opciones disponibles
+    </p>
+
+    <ng-container *ngFor="let item of secciones">
+      <div class="aside-section-label" *ngIf="item.seccion.nombre">
+        {{ item.seccion.nombre | uppercase }}
+      </div>
+
+      <ul class="aside-menu-nav">
+        <li *ngFor="let op of item.opciones" class="aside-menu-item">
+          <a
+            class="aside-menu-link"
+            [routerLink]="op.url ?? '/'"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <span class="aside-menu-icon">
+              <i
+                [class]="
+                  (op.rutaIcono || 'ki-filled ki-element-11') + ' text-lg'
+                "
+              ></i>
+            </span>
+            <span class="aside-menu-text">{{ op.nombre }}</span>
+          </a>
+        </li>
+      </ul>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+@if (vista() === 'list') {
+  <producto-list
+    (onCreate)="irACrear()">
+  </producto-list>
+}
+
+@if (vista() === 'form') {
+  <producto-form
+
+    (onBack)="irALista()">
+  </producto-form>
+}

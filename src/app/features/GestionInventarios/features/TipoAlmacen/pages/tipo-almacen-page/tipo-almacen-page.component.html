@@ -1,0 +1,13 @@
+@if (vista() === 'list') {
+  <tipo-almacen-list
+    (onCreate)="irACrear()"
+    (onEdit)="irAEditar($event)">
+  </tipo-almacen-list>
+}
+
+@if (vista() === 'form') {
+  <tipo-almacen-form
+    [registro]="registroSeleccionado()"
+    (onBack)="irALista()">
+  </tipo-almacen-form>
+}

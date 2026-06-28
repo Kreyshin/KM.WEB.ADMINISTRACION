@@ -1,0 +1,13 @@
+@if (vista() === 'list') {
+  <categoria-list
+    (onCreate)="irACrear()"
+    (onEdit)="irAEditar($event)">
+  </categoria-list>
+}
+
+@if (vista() === 'form') {
+  <categoria-form
+    [categoria]="categoriaSeleccionada()"
+    (onBack)="irALista()">
+  </categoria-form>
+}

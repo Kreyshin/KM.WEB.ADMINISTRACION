@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+
+[data-kt-tooltip-content="true"],
+.kt-tooltip {
+  z-index: 9999 !important;
+}

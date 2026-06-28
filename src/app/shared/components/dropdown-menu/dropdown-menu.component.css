@@ -1,0 +1,126 @@
+.km-dropdown-container {
+  position: fixed;
+  inset: auto auto 0px 0px;
+  background: var(--aside-bg);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  width: 260px;
+  color: var(--aside-active) !important;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+  z-index: 9999;
+  transform: translate(30px, -72px);
+}
+
+.km-dropdown-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+    border-bottom: 1px solid var(--aside-border);
+}
+
+.km-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 12px;
+  border: 2px solid #9f5bff;
+}
+
+.km-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.km-username {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--aside-active) !important;;
+}
+
+.km-role {
+  font-size: 0.8rem;
+  color: #b47bff;
+  background: rgba(159, 91, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.km-email {
+  font-size: 0.8rem;
+  color: var(--aside-color);
+}
+
+.km-dropdown-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.km-dropdown-item {
+    padding: 0.45rem 1rem; /* ← antes 0.75rem */
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+   color: var(--aside-color);
+}
+
+.km-dropdown-item:hover {
+  background: var(--aside-hover);
+  color: var(--aside-active);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    /* transform: translateY(-10px); */
+  }
+  to {
+    opacity: 1;
+    /* transform: translateY(0); */
+  }
+}
+
+
+.km-dropdown-separator {
+  height: 1px;
+  background: var(--aside-border);
+  margin: 4px 0;
+}
+
+.km-theme-toggle {
+  justify-content: space-between;
+}
+
+.km-toggle-switch {
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--aside-border); /* ← variable */
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.km-toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+}
+
+.km-toggle-switch.active {
+  background: var(--purple-bright);
+}
+
+.km-toggle-switch.active::after {
+  transform: translateX(14px);
+}

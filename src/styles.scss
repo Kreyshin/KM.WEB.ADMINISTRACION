@@ -1,0 +1,313 @@
+@use "./tailwind";
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+:root,
+[data-bs-theme="dark"] {
+   /*BG-COLORS*/
+    --bg-carbon: #121212;
+    --gray-dark: #1e1e1e;
+    --gray-medium: #333333;
+   /*TEXT-COLORS*/
+   --text-primary: #ffffff;
+   --text-secondary: #aaaaaa;
+
+  /* Color principal */
+    --purple-deep: #6a0dad;
+    --purple-bright: #8a2be2;
+    --black-deep: #0a0a0a;
+    --purple-menus: #1b1724;
+
+  /* Acentos */
+    --blue-cosmic: #1a237e;
+
+  /* Estados */
+    --green-success: #0eaf9c;
+    --amber-warning: #ff8f00;
+    --red-error: #b71c1c;
+    --text-muted: #565674;
+
+    --aside-border: rgba(0, 0, 0, 0.08);
+    --aside-color: #4a4a6a;
+    --aside-active: #fff;
+    --aside-bg: #1e1e2d;
+--aside-hover: #2a2a3c;
+
+
+
+
+    --km-menu-modulo-item-active: #e8e8f0;
+    --km-scrollbar-color: #cccccc;
+
+    --bs-primary: var(--purple-bright);
+    --bs-primary-rgb: 138, 43, 226; // rgb de #8a2be2
+    --bs-primary-active: var(--purple-deep);
+
+    --bs-success: var(--green-success);
+    --bs-success-rgb: 0, 105, 92;
+}
+[data-bs-theme="light"] {
+  --bg-carbon: #f5f5f5;
+  --gray-dark: #ffffff;
+  --gray-medium: #e0e0e0;
+  --text-primary: #121212;
+  --text-secondary: #555555;
+  --purple-deep: #6a0dad;
+  --purple-bright: #8a2be2;
+  --black-deep: #ffffff;
+  --purple-menus: #ede7f6;
+  --blue-cosmic: #1a237e;
+  --green-success: #00695c;
+  --amber-warning: #ff8f00;
+  --red-error: #b71c1c;
+  --text-muted: #888888;
+  --aside-active: #1a1a2e;
+      --aside-bg: #ffffff;
+        --aside-hover: #f0f0f0;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+.swal2-popup {
+  background-color: var(--bg-carbon);
+  padding: 2rem;
+  border-radius: 0.475rem;
+}
+
+.swal2-popup .swal2-title {
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.swal2-popup .swal2-content,
+.swal2-popup .swal2-html-container {
+  font-weight: 400;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  color: #cdcdde;
+}
+
+
+
+
+// Hacer que ng-select se vea igual que select2 de Metronic
+.ng-select {
+  .ng-select-container {
+    display: flex;
+    align-items: center;
+    box-shadow: none !important;
+    height: auto !important;
+    outline: none !important;
+    cursor: pointer;
+    width: 100%;
+    padding: 0.775rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--bs-gray-700);
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-gray-300);
+    border-radius: 0.65rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    .ng-value-container {
+      padding: 0;
+
+      .ng-placeholder {
+        color: var(--bs-gray-500);
+      }
+
+      .ng-value {
+        color: var(--bs-gray-700);
+      }
+
+      .ng-input>input {
+        color: var(--bs-gray-700);
+      }
+    }
+
+    // Flecha
+    .ng-arrow-wrapper {
+      padding-right: 0.5rem;
+
+      .ng-arrow {
+        border-color: var(--bs-gray-500) transparent transparent;
+      }
+    }
+  }
+
+  // Focus
+  &.ng-select-focused .ng-select-container {
+    border-color: var(--bs-primary) !important;
+    box-shadow: none !important;
+  }
+
+  // Opened
+  &.ng-select-opened .ng-select-container {
+    border-color: var(--bs-primary);
+
+    .ng-arrow-wrapper .ng-arrow {
+      border-color: transparent transparent var(--bs-gray-500);
+    }
+  }
+
+  // Dropdown
+  .ng-dropdown-panel {
+    border: 0;
+    border-radius: 0.65rem;
+    box-shadow: 0px 0px 50px 0px rgba(82, 63, 105, 0.15);
+    background-color: var(--bs-body-bg);
+
+    .ng-dropdown-panel-items {
+      padding: 0.5rem 0;
+
+      .ng-option {
+        background-color: transparent;
+        color: var(--bs-gray-700);
+        padding: 0.65rem 1rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+
+        &.ng-option-highlighted {
+          background-color: var(--bs-component-hover-bg);
+          color: var(--bs-component-hover-color);
+        }
+
+        &.ng-option-selected {
+          background-color: var(--bs-component-active-bg);
+          color: var(--bs-component-active-color);
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  // Dark mode
+  [data-bs-theme="dark"] & {
+    .ng-select-container {
+      background-color: var(--bs-body-bg);
+      border-color: var(--bs-gray-300);
+      color: var(--bs-gray-700);
+    }
+  }
+}
+
+.image-input-placeholder {
+  background-image: url('/assets/media/svg/files/blank-image.svg');
+}
+
+[data-bs-theme="dark"] .image-input-placeholder {
+  background-image: url('/assets/media/svg/files/blank-image-dark.svg');
+}
+
+
+.ag-theme-alpine.ag-theme-metronic {
+  // Fondo transparente
+  --ag-background-color: transparent;
+  --ag-header-background-color: transparent;
+  --ag-odd-row-background-color: transparent;
+  --ag-row-hover-color: rgba(255, 255, 255, 0.03);
+
+  // Quitar todos los bordes del grid
+    --ag-borders: none;
+    --ag-borders-row: none;
+    --ag-border-color: transparent;
+
+    // Quitar separadores verticales del header
+    --ag-header-column-separator-display: none;
+    --ag-header-column-resize-handle-display: none;
+
+    // Border-bottom punteado solo en el header
+    .ag-header {
+      border-bottom: 1px dashed var(--bs-border-color) !important;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    // Border-bottom punteado entre filas
+    .ag-row {
+      border-bottom: 1px dashed var(--bs-border-color) !important;
+      border-top: none;
+    }
+
+    --ag-selected-row-background-color: transparent !important;
+
+    // Checkbox
+    .ag-checkbox-input-wrapper {
+      width: 18px !important;
+      height: 18px !important;
+      border-radius: 6px !important;
+      border: none !important;
+      background-color: var(--gray-medium) !important;
+      box-shadow: none !important;
+      position: relative !important;
+
+      &::after {
+        content: '' !important;
+        display: none !important;
+      }
+
+      &.ag-checked {
+        background-color: var(--purple-bright) !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        &::after {
+          content: '✓' !important;
+          display: block !important;
+          position: absolute !important;
+          top: 50% !important;
+          left: 50% !important;
+          transform: translate(-50%, -50%) !important;
+          color: var(--text-primary) !important;
+          font-size: 12px !important;
+          font-weight: 700 !important;
+          font-family: sans-serif !important;
+          line-height: 1 !important;
+        }
+      }
+
+      &.ag-indeterminate {
+        background-color: var(--purple-deep) !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        &::after {
+          content: '−' !important;
+          display: block !important;
+          position: absolute !important;
+          top: 50% !important;
+          left: 50% !important;
+          transform: translate(-50%, -50%) !important;
+          color: var(--text-primary) !important;
+          font-size: 14px !important;
+          font-weight: 700 !important;
+          line-height: 1 !important;
+        }
+      }
+
+      &:hover:not(.ag-checked):not(.ag-indeterminate) {
+        background-color: var(--purple-menus) !important;
+      }
+    }
+
+    // Row hover sin afectar selección
+    .ag-row-hover {
+      background-color: rgba(138, 43, 226, 0.04) !important;
+    }
+
+    // Row seleccionada — sin color de fondo
+    .ag-row-selected {
+      background-color: transparent !important;
+
+      &::before {
+        display: none !important;
+      }
+    }
+}

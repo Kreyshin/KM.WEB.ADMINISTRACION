@@ -1,0 +1,17 @@
+<div class="input-group-karma">
+      <label [for]="id">
+        {{ label }}
+      </label>
+
+      <input
+        [type]="type"
+        [id]="id"
+        [placeholder]="placeholder"
+        [formControl]="control"
+        [attr.autocomplete]="autocomplete"
+      />
+
+      <div *ngIf="control.invalid && control.touched" class="error-message">
+        {{ errorMessage }}
+      </div>
+</div>

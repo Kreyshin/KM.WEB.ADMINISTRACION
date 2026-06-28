@@ -1,0 +1,35 @@
+<!-- layout/main-layout/main-layout.component.html -->
+<div
+  class="fake-body dark"
+  data-theme="dark"
+  [attr.data-kt-aside-minimize]="asideMinimizado ? 'on' : 'off'"
+>
+  <div class="cont-root">
+    <div class="page">
+
+      <!-- ASIDE: maneja su propio menú y dropdown internamente -->
+      <app-aside
+        (asideToggled)="onAsideToggled($event)"
+        (toggleDropdown)="dropdownVisible = !dropdownVisible"
+      ></app-aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="content-area">
+        <app-header></app-header>
+        <div class="container-fluid" style="padding: 0px 30px;">
+            <router-outlet></router-outlet>
+        </div>
+      </main>
+    </div>
+  </div>
+
+   <app-dropdown-menu
+        [visible]="dropdownVisible"
+        [userName]="usuario.nombre"
+        [userEmail]="usuario.email"
+        [userRole]="usuario.rol"
+        [items]="userMenu"
+        (itemClick)="handleAction($event)"
+        (closed)="dropdownVisible = false">
+      </app-dropdown-menu>
+</div>

@@ -1,0 +1,33 @@
+
+<div class="aside" [class.aside-minimized]="asideMinimizado">
+
+  <!-- Barra principal de módulos -->
+  <app-aside-main
+    [modulos]="menuTree()"
+    [loading]="loadingMenu()"
+    (moduloSeleccionado)="onModuloSeleccionado($event)"
+    (avatarClicked)="onAvatarClick()">
+  </app-aside-main>
+
+  <!-- Panel secundario: secciones y opciones del módulo activo -->
+  <app-aside-secondary
+    [secciones]="seccionesActivas"
+    [visible]="sidebarFlotanteVisible">
+  </app-aside-secondary>
+
+  <!-- Botón de colapso -->
+  <app-aside-toggle
+    [abierto]="sidebarFlotanteVisible"
+    (toggle)="toggleSidebarFlotante()">
+  </app-aside-toggle>
+
+  <!-- <div class="aside-footer">
+    <div class="user-container-profile">
+      <div class="user-btn-profile" (click)="onAvatarClick()">
+        <img src="/assets/media/avatars/kreyshin.png" alt="Usuario" />
+      </div>
+    </div>
+  </div> -->
+
+
+</div>

@@ -1,0 +1,117 @@
+
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+.fake-body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--km-bg-color);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 13px !important;
+  font-weight: 400;
+  font-family: Inter, Helvetica, sans-serif;
+  color: #fff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cont-root {
+  flex: 1;
+  flex-direction: column;
+  display: flex;
+}
+
+.page {
+  display: flex;
+  flex-direction: row;
+  flex: 1 0 auto;
+}
+
+.fake-body[data-kt-aside-minimize="off"] .aside {
+  width: 100px;
+}
+
+.fake-body[data-kt-aside-minimize="on"] .aside {
+  width: 425px;
+}
+
+.page-toolbar{
+  display: flex !important;
+  flex-shrink: 0 !important;
+}
+
+/* ===== Contenido principal ===== */
+.content-area {
+  display: flex;
+  flex-direction: column !important;
+  flex: 1 auto;
+  min-width: 0;
+  overflow-y: auto;        /* ← scroll interno */
+  height: 100vh;           /* ← altura fija */
+  padding-bottom: 40px;    /* ← espacio inferior */
+}
+
+@media (min-width: 992px) {
+  div,
+  main,
+  ol,
+  pre,
+  span,
+  ul {
+    scrollbar-width: thin;
+    /* Fallback for unsupported browsers */
+    div::-webkit-scrollbar,
+    main::-webkit-scrollbar,
+    ol::-webkit-scrollbar,
+    pre::-webkit-scrollbar,
+    span::-webkit-scrollbar,
+    ul::-webkit-scrollbar {
+      width: 8px; /* Adjust width as needed */
+    }
+    div::-webkit-scrollbar-thumb,
+    main::-webkit-scrollbar-thumb,
+    ol::-webkit-scrollbar-thumb,
+    pre::-webkit-scrollbar-thumb,
+    span::-webkit-scrollbar-thumb,
+    ul::-webkit-scrollbar-thumb {
+      background-color: var(--km-scrollbar-color);
+      border-radius: 4px; /* Optional for rounded edges */
+    }
+    scrollbar-color: var(--km-scrollbar-color) transparent; /* For supported browsers */
+    div::-webkit-scrollbar-thumb,
+    main::-webkit-scrollbar-thumb,
+    ol::-webkit-scrollbar-thumb,
+    pre::-webkit-scrollbar-thumb,
+    span::-webkit-scrollbar-thumb,
+    ul::-webkit-scrollbar-thumb {
+      background-color: var(
+        --km-scrollbar-color
+      ); /* Fallback for unsupported browsers */
+    }
+  }
+
+  .fake-body[data-kt-aside-minimize="off"] .content-area {
+    transition: padding-left 0.3s ease;
+    padding-left: 100px;
+  }
+
+  .fake-body[data-kt-aside-minimize="on"] .content-area {
+    transition: padding-left 0.3s ease;
+    padding-left: 425px;
+  }
+
+
+
+  .pt-lg-0 {
+    padding-top: 0 !important;
+  }
+}

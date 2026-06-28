@@ -1,0 +1,34 @@
+.input-group-karma {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.input-group-karma label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.input-group-karma input {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--gray-dark);
+  border: 1px solid var(--gray-medium);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.input-group-karma input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--purple-deep);
+  border-color: var(--purple-deep);
+}
+
+.input-group-karma .error-message {
+  color: var(--red-error);
+  font-size: 12px;
+  margin-top: 5px;
+}

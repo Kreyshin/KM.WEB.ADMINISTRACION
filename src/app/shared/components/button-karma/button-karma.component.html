@@ -1,0 +1,13 @@
+<button
+      [type]="type"
+      [disabled]="disabled || loading"
+      (click)="clicked.emit()"
+      [ngClass]="buttonClass"
+    >
+      <ng-container *ngIf="!loading; else loadingTpl">
+        <ng-content></ng-content>
+      </ng-container>
+      <ng-template #loadingTpl>
+        <span class="animate-pulse">Cargando...</span>
+      </ng-template>
+    </button>
